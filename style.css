@@ -1,0 +1,346 @@
+/* =====================================
+   ACADEMIX — DISEÑO PRINCIPAL
+===================================== */
+
+:root {
+  --accent: #8875F5;
+  --accent-hover: #725DE0;
+  --radius: 16px;
+  --transition: 0.25s ease;
+}
+
+/* MODO OSCURO */
+
+body.dark {
+  --background: #11111B;
+  --surface: #191927;
+  --surface-2: #222235;
+  --sidebar: #151522;
+  --text: #F5F4FC;
+  --muted: #A5A3B5;
+  --border: #303044;
+  --shadow: 0 12px 35px #00000030;
+}
+
+/* MODO CLARO */
+
+body.light {
+  --background: #F5F6FA;
+  --surface: #FFFFFF;
+  --surface-2: #F0EFF8;
+  --sidebar: #FFFFFF;
+  --text: #202033;
+  --muted: #77768A;
+  --border: #E5E4ED;
+  --shadow: 0 12px 35px #25204A0D;
+}
+
+/* BASE */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  transition: background var(--transition),
+              color var(--transition);
+  min-height: 100vh;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  color: inherit;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* =====================================
+   PANTALLA DE ACCESO
+===================================== */
+
+.login-screen {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+
+  background:
+    radial-gradient(
+      circle at 20% 20%,
+      #8875F530,
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      #5543B522,
+      transparent 35%
+    ),
+    var(--background);
+}
+
+.login-container {
+  width: 100%;
+  max-width: 430px;
+  text-align: center;
+  animation: appear 0.7s ease;
+}
+
+.brand-icon {
+  width: 82px;
+  height: 82px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #9C8BFF, #6650DB);
+  display: grid;
+  place-items: center;
+  margin: 0 auto 24px;
+  box-shadow: 0 12px 35px #8875F555;
+}
+
+.brand-icon span {
+  color: white;
+  font-size: 42px;
+}
+
+.login-container h1 {
+  font-size: 38px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+.subtitle {
+  color: var(--muted);
+  margin-top: 12px;
+  margin-bottom: 38px;
+  font-size: 14px;
+}
+
+.login-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  padding: 32px 25px;
+  box-shadow: var(--shadow);
+}
+
+.login-card h2 {
+  font-size: 25px;
+  margin-bottom: 10px;
+}
+
+.login-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 28px;
+}
+
+.google-button {
+  width: 100%;
+  padding: 16px;
+  border-radius: 13px;
+  background: var(--accent);
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: var(--transition);
+}
+
+.google-button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+.google-button span {
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.login-footer {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 25px;
+}
+
+.copyright {
+  color: var(--muted);
+  font-size: 10px;
+  margin-top: 35px;
+  letter-spacing: 2px;
+}
+
+/* =====================================
+   APLICACIÓN PRINCIPAL
+===================================== */
+
+.main-screen {
+  min-height: 100vh;
+  display: flex;
+}
+
+/* MENÚ LATERAL */
+
+#sidebar {
+  width: 255px;
+  min-width: 255px;
+  min-height: 100vh;
+  background: var(--sidebar);
+  border-right: 1px solid var(--border);
+  padding: 25px 16px;
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: 2px;
+  padding: 8px 12px 35px;
+}
+
+.brand-small {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #9C8BFF, #6650DB);
+  color: white;
+  border-radius: 11px;
+}
+
+#navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+#navigation button,
+#settings-button {
+  text-align: left;
+  padding: 13px 15px;
+  background: transparent;
+  border-radius: 11px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+#navigation button:hover,
+#settings-button:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+#navigation button.active {
+  background: #8875F522;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+#settings-button {
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+  border-radius: 0;
+  padding-top: 25px;
+}
+
+/* =====================================
+   CONTENIDO
+===================================== */
+
+#content {
+  flex: 1;
+  min-width: 0;
+  padding: 30px;
+}
+
+.topbar {
+  height: 55px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+#page-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-right: auto;
+  margin-left: 15px;
+}
+
+#theme-button,
+#menu-button {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 18px;
+}
+
+#menu-button {
+  display: none;
+}
+
+/* ANIMACIONES */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MÓVILES */
+
+@media (max-width: 800px) {
+
+  #sidebar {
+    position: fixed;
+    z-index: 20;
+    left: -270px;
+    top: 0;
+    height: 100vh;
+    box-shadow: var(--shadow);
+  }
+
+  #sidebar.open {
+    left: 0;
+  }
+
+  #content {
+    width: 100%;
+    padding: 18px;
+  }
+
+  #menu-button {
+    display: block;
+  }
+
+  .login-container h1 {
+    font-size: 32px;
+  }
+}
