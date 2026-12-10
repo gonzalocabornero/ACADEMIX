@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#17152B">
+
+  <title>ACADEMIX</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <div id="app">
+
+    <!-- PANTALLA DE ACCESO -->
+
+    <main id="login-screen" class="login-screen">
+
+      <div class="login-container">
+
+        <div class="brand-icon">
+          <span>✦</span>
+        </div>
+
+        <h1>ACADEMIX</h1>
+
+        <p class="subtitle">
+          Tu vida académica, organizada.
+        </p>
+
+        <div class="login-card">
+
+          <h2>Bienvenido</h2>
+
+          <p>
+            Organiza tus estudios y ten todo bajo control.
+          </p>
+
+          <button id="google-login" class="google-button">
+            <span>G</span>
+            Continuar con Google
+          </button>
+
+          <div class="login-footer">
+            Tu espacio académico personal.
+          </div>
+
+        </div>
+
+        <p class="copyright">
+          ACADEMIX · 2026
+        </p>
+
+      </div>
+
+    </main>
+
+    <!-- APLICACIÓN PRINCIPAL -->
+
+    <main id="main-screen" class="main-screen hidden">
+
+      <aside id="sidebar">
+
+        <div class="sidebar-brand">
+          <span class="brand-small">✦</span>
+          <span>ACADEMIX</span>
+        </div>
+
+        <nav id="navigation">
+
+          <button data-page="inicio">Inicio</button>
+          <button data-page="asignaturas">Asignaturas</button>
+          <button data-page="calendario">Calendario</button>
+          <button data-page="tareas">Tareas y deberes</button>
+          <button data-page="examenes">Exámenes</button>
+          <button data-page="proyectos">Proyectos</button>
+          <button data-page="calificaciones">Calificaciones</button>
+          <button data-page="apuntes">Mis apuntes</button>
+          <button data-page="estadisticas">Estadísticas</button>
+
+        </nav>
+
+        <button id="settings-button">
+          ⚙ Configuración
+        </button>
+
+      </aside>
+
+      <section id="content">
+
+        <header class="topbar">
+          <button id="menu-button">☰</button>
+          <span id="page-title">Inicio</span>
+          <button id="theme-button">☀</button>
+        </header>
+
+        <div id="page-content"></div>
+
+      </section>
+
+    </main>
+
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
