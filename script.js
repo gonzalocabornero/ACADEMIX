@@ -680,3 +680,15 @@ document.getElementById("settings-button")
 // =====================================
 
 navigate("inicio");
+
+
+// ACCESO EN MODO DE PRUEBA
+
+const demoLoginButton = document.getElementById("demo-login");
+
+demoLoginButton.addEventListener("click", () => {
+  document.getElementById("login-screen").classList.add("hidden");
+  document.getElementById("main-screen").classList.remove("hidden");
+
+  navigate("inicio");
+});
