@@ -344,3 +344,274 @@ button {
     font-size: 32px;
   }
 }
+
+/* =====================================
+   ACADEMIX — COMPONENTES Y PANTALLAS
+===================================== */
+
+/* TÍTULOS */
+
+#page-content h1 {
+  font-size: 29px;
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: -0.8px;
+}
+
+#page-content h2 {
+  font-size: 19px;
+  margin-bottom: 18px;
+}
+
+#page-content h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.welcome {
+  margin-bottom: 30px;
+  animation: appear .4s ease;
+}
+
+.welcome p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* CUADRÍCULA DE ESTADÍSTICAS */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 25px 0;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 23px;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+}
+
+.stat-card span {
+  color: var(--muted);
+  font-size: 12px;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.stat-card h2 {
+  color: var(--accent);
+  font-size: 30px !important;
+  margin: 0 !important;
+}
+
+/* TARJETAS GENERALES */
+
+.section-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+  animation: appear .35s ease;
+}
+
+.section-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 9px 0;
+}
+
+.section-card article {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-card article:last-child {
+  border-bottom: none;
+}
+
+.section-card small {
+  color: var(--accent);
+}
+
+/* ASIGNATURAS */
+
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-top: 25px;
+}
+
+.subject-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  min-height: 145px;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.subject-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.subject-number {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.subject-card h3 {
+  font-size: 15px;
+}
+
+.subject-card p {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* FORMULARIOS */
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px 15px;
+  margin-bottom: 13px;
+  border-radius: 11px;
+  border: 1px solid var(--border);
+  background: var(--background);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+  transition: var(--transition);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #8875F522;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+input[type="checkbox"] {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+  vertical-align: middle;
+  margin: 0 9px 0 0;
+  cursor: pointer;
+}
+
+/* BOTONES */
+
+#page-content button {
+  background: var(--accent);
+  color: white;
+  border-radius: 11px;
+  padding: 13px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+#page-content button:hover {
+  background: var(--accent-hover);
+  transform: translateY(-2px);
+}
+
+/* ELEMENTOS DE LISTA */
+
+#page-content .section-card > p {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+#page-content .section-card > p:last-child {
+  border-bottom: none;
+}
+
+/* ANIMACIÓN DE ENTRADA */
+
+#page-content {
+  animation: appear .35s ease;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .subjects-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  #content {
+    padding: 15px;
+  }
+
+  #page-content h1 {
+    font-size: 24px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 16px;
+  }
+
+  .stat-card h2 {
+    font-size: 25px !important;
+  }
+
+  .subjects-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .subject-card {
+    min-height: 115px;
+  }
+
+  .section-card {
+    padding: 17px;
+  }
+
+}
